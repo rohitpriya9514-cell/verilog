@@ -1,16 +1,17 @@
 module flipflop(
 input rst, clk,
-input d,
+input s,r,
 output reg q);
-always@(posedge clk)
+always@(posedge clk) begin
+if(rst==1)begin
+if(s==0 && r==0)
 begin
-if (rst==1)
-begin
-q=d;
+q = q;
 end
-else
+else if (s==0 && r==0)
 begin
 q=0;
 end
 end
+end 
 endmodule
